@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T15:24:11.893300+00:00",
+  "generated_at": "2026-12-19T18:28:46.687424+00:00",
   "count": 35,
   "items": [
     {
@@ -27,7 +27,7 @@
       "shop_name": "",
       "free_shipping": false,
       "price_source": "sheet_msrp",
-      "price_updated_at": "2026-12-19T15:24:11.893300+00:00",
+      "price_updated_at": "2026-12-19T18:28:46.687424+00:00",
       "metrics": {
         "price_per_100kcal": 270.0,
         "price_per_carb_g": 10.8,
@@ -59,7 +59,7 @@
       "shop_name": "",
       "free_shipping": false,
       "price_source": "sheet_msrp",
-      "price_updated_at": "2026-12-19T15:24:11.893300+00:00",
+      "price_updated_at": "2026-12-19T18:28:46.687424+00:00",
       "metrics": {
         "price_per_100kcal": 270.0,
         "price_per_carb_g": 10.8,
@@ -91,7 +91,7 @@
       "shop_name": "",
       "free_shipping": false,
       "price_source": "sheet_msrp",
-      "price_updated_at": "2026-12-19T15:24:11.893300+00:00",
+      "price_updated_at": "2026-12-19T18:28:46.687424+00:00",
       "metrics": {
         "price_per_100kcal": 270.0,
         "price_per_carb_g": 10.8,
@@ -123,7 +123,7 @@
       "shop_name": "",
       "free_shipping": false,
       "price_source": "sheet_msrp",
-      "price_updated_at": "2026-12-19T15:24:11.893300+00:00",
+      "price_updated_at": "2026-12-19T18:28:46.687424+00:00",
       "metrics": {
         "price_per_100kcal": 270.0,
         "price_per_carb_g": 10.8,
@@ -155,7 +155,7 @@
       "shop_name": "",
       "free_shipping": false,
       "price_source": "sheet_msrp",
-      "price_updated_at": "2026-12-19T15:24:11.893300+00:00",
+      "price_updated_at": "2026-12-19T18:28:46.687424+00:00",
       "metrics": {
         "price_per_100kcal": 270.0,
         "price_per_carb_g": 10.8,
@@ -187,7 +187,7 @@
       "shop_name": "",
       "free_shipping": false,
       "price_source": "sheet_msrp",
-      "price_updated_at": "2026-12-19T15:24:11.893300+00:00",
+      "price_updated_at": "2026-12-19T18:28:46.687424+00:00",
       "metrics": {
         "price_per_100kcal": 270.0,
         "price_per_carb_g": 10.8,
@@ -219,7 +219,7 @@
       "shop_name": "",
       "free_shipping": false,
       "price_source": "sheet_msrp",
-      "price_updated_at": "2026-12-19T15:24:11.893300+00:00",
+      "price_updated_at": "2026-12-19T18:28:46.687424+00:00",
       "metrics": {
         "price_per_100kcal": 270.0,
         "price_per_carb_g": 10.8,
@@ -251,7 +251,7 @@
       "shop_name": "",
       "free_shipping": false,
       "price_source": "sheet_msrp",
-      "price_updated_at": "2026-12-19T15:24:11.893300+00:00",
+      "price_updated_at": "2026-12-19T18:28:46.687424+00:00",
       "metrics": {
         "price_per_100kcal": 270.0,
         "price_per_carb_g": 10.8,
@@ -283,7 +283,7 @@
       "shop_name": "",
       "free_shipping": false,
       "price_source": "sheet_msrp",
-      "price_updated_at": "2026-12-19T15:24:11.893300+00:00",
+      "price_updated_at": "2026-12-19T18:28:46.687424+00:00",
       "metrics": {
         "price_per_100kcal": 254.7,
         "price_per_carb_g": 10.2,
@@ -315,7 +315,7 @@
       "shop_name": "",
       "free_shipping": false,
       "price_source": "sheet_msrp",
-      "price_updated_at": "2026-12-19T15:24:11.893300+00:00",
+      "price_updated_at": "2026-12-19T18:28:46.687424+00:00",
       "metrics": {
         "price_per_100kcal": 252.3,
         "price_per_carb_g": 10.2,
@@ -347,7 +347,7 @@
       "shop_name": "",
       "free_shipping": false,
       "price_source": "sheet_msrp",
-      "price_updated_at": "2026-12-19T15:24:11.893300+00:00",
+      "price_updated_at": "2026-12-19T18:28:46.687424+00:00",
       "metrics": {
         "price_per_100kcal": 254.7,
         "price_per_carb_g": 10.3,
@@ -379,7 +379,7 @@
       "shop_name": "",
       "free_shipping": false,
       "price_source": "sheet_msrp",
-      "price_updated_at": "2026-12-19T15:24:11.893300+00:00",
+      "price_updated_at": "2026-12-19T18:28:46.687424+00:00",
       "metrics": {
         "price_per_100kcal": 257.1,
         "price_per_carb_g": 10.3,
@@ -411,7 +411,7 @@
       "shop_name": "",
       "free_shipping": false,
       "price_source": "sheet_msrp",
-      "price_updated_at": "2026-12-19T15:24:11.893300+00:00",
+      "price_updated_at": "2026-12-19T18:28:46.687424+00:00",
       "metrics": {
         "price_per_100kcal": 232.1,
         "price_per_carb_g": 10.4,
@@ -443,7 +443,7 @@
       "shop_name": "",
       "free_shipping": false,
       "price_source": "sheet_msrp",
-      "price_updated_at": "2026-12-19T15:24:11.893300+00:00",
+      "price_updated_at": "2026-12-19T18:28:46.687424+00:00",
       "metrics": {
         "price_per_100kcal": 920.7,
         "price_per_carb_g": 81.4,
@@ -475,7 +475,7 @@
       "shop_name": "",
       "free_shipping": false,
       "price_source": "sheet_msrp",
-      "price_updated_at": "2026-12-19T15:24:11.893300+00:00",
+      "price_updated_at": "2026-12-19T18:28:46.687424+00:00",
       "metrics": {
         "price_per_100kcal": 164.7,
         "price_per_carb_g": 7.4,
@@ -507,7 +507,7 @@
       "shop_name": "",
       "free_shipping": false,
       "price_source": "sheet_msrp",
-      "price_updated_at": "2026-12-19T15:24:11.893300+00:00",
+      "price_updated_at": "2026-12-19T18:28:46.687424+00:00",
       "metrics": {
         "price_per_100kcal": 111.6,
         "price_per_carb_g": 4.9,
@@ -539,7 +539,7 @@
       "shop_name": "",
       "free_shipping": false,
       "price_source": "sheet_msrp",
-      "price_updated_at": "2026-12-19T15:24:11.893300+00:00",
+      "price_updated_at": "2026-12-19T18:28:46.687424+00:00",
       "metrics": {
         "price_per_100kcal": 210.3,
         "price_per_carb_g": 10.8,
@@ -571,7 +571,7 @@
       "shop_name": "",
       "free_shipping": false,
       "price_source": "sheet_msrp",
-      "price_updated_at": "2026-12-19T15:24:11.893300+00:00",
+      "price_updated_at": "2026-12-19T18:28:46.687424+00:00",
       "metrics": {
         "price_per_100kcal": 77.1,
         "price_per_carb_g": 3.1,
@@ -603,7 +603,7 @@
       "shop_name": "",
       "free_shipping": false,
       "price_source": "sheet_msrp",
-      "price_updated_at": "2026-12-19T15:24:11.893300+00:00",
+      "price_updated_at": "2026-12-19T18:28:46.687424+00:00",
       "metrics": {
         "price_per_100kcal": 96.7,
         "price_per_carb_g": 4.0,
@@ -635,7 +635,7 @@
       "shop_name": "",
       "free_shipping": false,
       "price_source": "sheet_msrp",
-      "price_updated_at": "2026-12-19T15:24:11.893300+00:00",
+      "price_updated_at": "2026-12-19T18:28:46.687424+00:00",
       "metrics": {
         "price_per_100kcal": 99.3,
         "price_per_carb_g": 4.0,
@@ -667,7 +667,7 @@
       "shop_name": "",
       "free_shipping": false,
       "price_source": "sheet_msrp",
-      "price_updated_at": "2026-12-19T15:24:11.893300+00:00",
+      "price_updated_at": "2026-12-19T18:28:46.687424+00:00",
       "metrics": {
         "price_per_100kcal": 96.7,
         "price_per_carb_g": 4.0,
@@ -699,7 +699,7 @@
       "shop_name": "",
       "free_shipping": false,
       "price_source": "sheet_msrp",
-      "price_updated_at": "2026-12-19T15:24:11.893300+00:00",
+      "price_updated_at": "2026-12-19T18:28:46.687424+00:00",
       "metrics": {
         "price_per_100kcal": 105.0,
         "price_per_carb_g": 4.3,
@@ -731,7 +731,7 @@
       "shop_name": "",
       "free_shipping": false,
       "price_source": "sheet_msrp",
-      "price_updated_at": "2026-12-19T15:24:11.893300+00:00",
+      "price_updated_at": "2026-12-19T18:28:46.687424+00:00",
       "metrics": {
         "price_per_100kcal": 105.0,
         "price_per_carb_g": 4.3,
@@ -763,7 +763,7 @@
       "shop_name": "",
       "free_shipping": false,
       "price_source": "sheet_msrp",
-      "price_updated_at": "2026-12-19T15:24:11.893300+00:00",
+      "price_updated_at": "2026-12-19T18:28:46.687424+00:00",
       "metrics": {
         "price_per_100kcal": 105.0,
         "price_per_carb_g": 4.3,
@@ -795,7 +795,7 @@
       "shop_name": "",
       "free_shipping": false,
       "price_source": "sheet_msrp",
-      "price_updated_at": "2026-12-19T15:24:11.893300+00:00",
+      "price_updated_at": "2026-12-19T18:28:46.687424+00:00",
       "metrics": {
         "price_per_100kcal": 97.4,
         "price_per_carb_g": 4.0,
@@ -827,7 +827,7 @@
       "shop_name": "",
       "free_shipping": false,
       "price_source": "sheet_msrp",
-      "price_updated_at": "2026-12-19T15:24:11.893300+00:00",
+      "price_updated_at": "2026-12-19T18:28:46.687424+00:00",
       "metrics": {
         "price_per_100kcal": 98.7,
         "price_per_carb_g": 4.0,
@@ -859,7 +859,7 @@
       "shop_name": "",
       "free_shipping": false,
       "price_source": "sheet_msrp",
-      "price_updated_at": "2026-12-19T15:24:11.893300+00:00",
+      "price_updated_at": "2026-12-19T18:28:46.687424+00:00",
       "metrics": {
         "price_per_100kcal": 353.8,
         "price_per_carb_g": 16.9,
@@ -891,7 +891,7 @@
       "shop_name": "",
       "free_shipping": false,
       "price_source": "sheet_msrp",
-      "price_updated_at": "2026-12-19T15:24:11.893300+00:00",
+      "price_updated_at": "2026-12-19T18:28:46.687424+00:00",
       "metrics": {
         "price_per_100kcal": 345.1,
         "price_per_carb_g": 16.6,
@@ -923,7 +923,7 @@
       "shop_name": "",
       "free_shipping": false,
       "price_source": "sheet_msrp",
-      "price_updated_at": "2026-12-19T15:24:11.893300+00:00",
+      "price_updated_at": "2026-12-19T18:28:46.687424+00:00",
       "metrics": {
         "price_per_100kcal": 436.2,
         "price_per_carb_g": 22.1,
@@ -955,7 +955,7 @@
       "shop_name": "",
       "free_shipping": false,
       "price_source": "sheet_msrp",
-      "price_updated_at": "2026-12-19T15:24:11.893300+00:00",
+      "price_updated_at": "2026-12-19T18:28:46.687424+00:00",
       "metrics": {
         "price_per_100kcal": 439.3,
         "price_per_carb_g": 21.9,
@@ -987,7 +987,7 @@
       "shop_name": "",
       "free_shipping": false,
       "price_source": "sheet_msrp",
-      "price_updated_at": "2026-12-19T15:24:11.893300+00:00",
+      "price_updated_at": "2026-12-19T18:28:46.687424+00:00",
       "metrics": {
         "price_per_100kcal": 750.0,
         "price_per_carb_g": 30.0,
@@ -1019,7 +1019,7 @@
       "shop_name": "",
       "free_shipping": false,
       "price_source": "sheet_msrp",
-      "price_updated_at": "2026-12-19T15:24:11.893300+00:00",
+      "price_updated_at": "2026-12-19T18:28:46.687424+00:00",
       "metrics": {
         "price_per_100kcal": 920.0,
         "price_per_carb_g": 36.8,
@@ -1051,7 +1051,7 @@
       "shop_name": "",
       "free_shipping": false,
       "price_source": "sheet_msrp",
-      "price_updated_at": "2026-12-19T15:24:11.893300+00:00",
+      "price_updated_at": "2026-12-19T18:28:46.687424+00:00",
       "metrics": {
         "price_per_100kcal": 990.0,
         "price_per_carb_g": 39.6,
@@ -1083,7 +1083,7 @@
       "shop_name": "",
       "free_shipping": false,
       "price_source": "sheet_msrp",
-      "price_updated_at": "2026-12-19T15:24:11.893300+00:00",
+      "price_updated_at": "2026-12-19T18:28:46.687424+00:00",
       "metrics": {
         "price_per_100kcal": 251.0,
         "price_per_carb_g": 10.1,
@@ -1115,7 +1115,7 @@
       "shop_name": "",
       "free_shipping": false,
       "price_source": "sheet_msrp",
-      "price_updated_at": "2026-12-19T15:24:11.893300+00:00",
+      "price_updated_at": "2026-12-19T18:28:46.687424+00:00",
       "metrics": {
         "price_per_100kcal": 261.8,
         "price_per_carb_g": 10.5,
