@@ -3,10 +3,17 @@ import io
 import json
 import os
 import sys
+import urllib.parse
 from datetime import datetime, timezone
 from pathlib import Path
 
 OUTPUT_PATH = Path("public/gels.json")
+
+MOSHIMO_CONFIGS = {
+    "amazon": ("5327126", "170", "185", "4062"),
+    "rakuten": ("5327114", "54", "54", "616"),
+    "yahoo": ("5327131", "1225", "1925", "18502"),
+}
 
 
 def fetch_text(url: str, timeout: int = 20) -> str:
@@ -42,6 +49,29 @@ def to_float(value: str, default: float = 0.0) -> float:
         return float(cleaned)
     except ValueError:
         return default
+
+
+def build_moshimo_search_urls(query: str) -> dict[str, str]:
+    q = (query or "").strip()
+    if not q:
+        return {"amazon_url": "", "rakuten_url": "", "yahoo_url": ""}
+
+    plus_q = urllib.parse.quote(q, safe="").replace("%20", "+")
+    targets = {
+        "amazon": f"https://www.amazon.co.jp/s?k={plus_q}",
+        "rakuten": f"https://search.rakuten.co.jp/search/mall/{plus_q}/",
+        "yahoo": f"https://shopping.yahoo.co.jp/search/{plus_q}/0/",
+    }
+
+    urls = {}
+    for mall, target in targets.items():
+        a_id, p_id, pc_id, pl_id = MOSHIMO_CONFIGS[mall]
+        encoded_target = urllib.parse.quote(target, safe="")
+        urls[f"{mall}_url"] = (
+            "https://af.moshimo.com/af/c/click"
+            f"?a_id={a_id}&p_id={p_id}&pc_id={pc_id}&pl_id={pl_id}&url={encoded_target}"
+        )
+    return urls
 
 
 def load_existing_items(path: Path) -> dict[str, dict]:
@@ -91,11 +121,24 @@ def main() -> int:
         manual_url = (row.get("rakuten_aff_id") or "").strip()
 
         prev = existing_map.get(item_id, {})
-        price = to_int(prev.get("price"), 0)
-        aff_url = manual_url or prev.get("aff_url", "")
+
+        # スプシの price 列を優先し、空なら前回JSONの値を維持
+        row_price = to_int(row.get("price"), 0)
+        price = row_price if row_price > 0 else to_int(prev.get("price"), 0)
+
+        # 検索ワードは search_query 列があれば優先、無ければ name（商品名）
+        search_query = (row.get("search_query") or "").strip() or name
+        generated_urls = build_moshimo_search_urls(search_query)
+
+        # スプシに各URL列の値があればそれを優先、無ければ自動生成
+        amazon_url = (row.get("amazon_url") or "").strip() or generated_urls["amazon_url"]
+        rakuten_url = (row.get("rakuten_url") or "").strip() or generated_urls["rakuten_url"]
+        yahoo_url = (row.get("yahoo_url") or "").strip() or generated_urls["yahoo_url"]
+        aff_url = manual_url or amazon_url or prev.get("aff_url", "")
+
         shop_name = prev.get("shop_name", "")
         free_shipping = bool(prev.get("free_shipping", False))
-        price_updated_at = prev.get("price_updated_at", "")
+        price_updated_at = now_iso if row_price > 0 else prev.get("price_updated_at", "")
 
         total_kcal = kcal * units
         total_carb = carb_g * units
@@ -123,10 +166,13 @@ def main() -> int:
                 "taste_note": taste_note,
                 "review_url": review_url,
                 "price": price,
+                "amazon_url": amazon_url,
+                "rakuten_url": rakuten_url,
+                "yahoo_url": yahoo_url,
                 "aff_url": aff_url,
                 "shop_name": shop_name,
                 "free_shipping": free_shipping,
-                "price_source": "manual_or_cache",
+                "price_source": "sheet_msrp" if row_price > 0 else "manual_or_cache",
                 "price_updated_at": price_updated_at,
                 "metrics": {
                     "price_per_100kcal": price_per_100kcal,
