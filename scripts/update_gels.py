@@ -27,7 +27,7 @@ def fetch_text(url: str, timeout: int = 20) -> str:
         return res.read().decode("utf-8-sig")
 
 
-def to_int(value: str, default: int = 0) -> int:
+def to_int(value: str | None, default: int = 0) -> int:
     if value is None:
         return default
     cleaned = str(value).strip().replace(",", "")
@@ -39,7 +39,7 @@ def to_int(value: str, default: int = 0) -> int:
         return default
 
 
-def to_float(value: str, default: float = 0.0) -> float:
+def to_float(value: str | None, default: float = 0.0) -> float:
     if value is None:
         return default
     cleaned = str(value).strip().replace(",", "")
@@ -85,14 +85,22 @@ def load_existing_items(path: Path) -> dict[str, dict]:
         return {}
 
 
+def detect_delimiter(text: str) -> str:
+    first_line = text.splitlines()[0] if text.splitlines() else ""
+    return "\t" if first_line.count("\t") > first_line.count(",") else ","
+
+
 def main() -> int:
     csv_url = os.environ.get("SHEET_CSV_URL", "").strip()
     if not csv_url:
         print("ERROR: SHEET_CSV_URL is required.", file=sys.stderr)
         return 1
 
-    csv_text = fetch_text(csv_url)
-    reader = csv.DictReader(io.StringIO(csv_text))
+    include_expired = os.environ.get("INCLUDE_EXPIRED", "").strip().lower() in {"1", "true", "yes"}
+
+    raw_text = fetch_text(csv_url)
+    delimiter = detect_delimiter(raw_text)
+    reader = csv.DictReader(io.StringIO(raw_text), delimiter=delimiter)
     existing_map = load_existing_items(OUTPUT_PATH)
 
     now_iso = datetime.now(timezone.utc).isoformat()
@@ -104,6 +112,10 @@ def main() -> int:
         if not item_id or not name:
             continue
 
+        status = (row.get("status") or "active").strip() or "active"
+        if status == "expired" and not include_expired:
+            continue
+
         brand = (row.get("brand") or "").strip()
         jan_code = (row.get("jan_code") or "").strip()
         units = max(1, to_int(row.get("units"), 1))
@@ -112,29 +124,31 @@ def main() -> int:
         carb_g = to_float(row.get("carb_g"), 0.0)
         caffeine_mg = to_int(row.get("caffeine_mg"), 0)
         magnesium_mg = to_int(row.get("magnesium_mg"), 0)
+        amino_g = to_float(row.get("amino_g"), 0.0)
         texture = (row.get("texture") or "").strip()
-        use_case = (row.get("use_case") or "").strip()
-        drinkability = (row.get("drinkability") or "").strip()
-        stomach_score = to_int(row.get("stomach_score"), 0)
+        drinkability_rating = (row.get("drinkability_rating") or "").strip()
         taste_note = (row.get("taste_note") or "").strip()
         review_url = (row.get("review_url") or "").strip()
-        manual_url = (row.get("rakuten_aff_id") or "").strip()
 
         prev = existing_map.get(item_id, {})
 
-        # スプシの price 列を優先し、空なら前回JSONの値を維持
-        row_price = to_int(row.get("price"), 0)
+        # catalog_price を優先（互換で price 列もフォールバック）、空なら前回JSONを維持
+        raw_price = row.get("catalog_price")
+        if raw_price is None or not str(raw_price).strip():
+            raw_price = row.get("price")
+        row_price = to_int(raw_price, 0)
         price = row_price if row_price > 0 else to_int(prev.get("price"), 0)
 
-        # 検索ワードは search_query 列があれば優先、無ければ name（商品名）
+        price_no_tax_raw = (row.get("price_no_tax") or "").strip()
+        price_no_tax = to_int(price_no_tax_raw, 0) if price_no_tax_raw else None
+
         search_query = (row.get("search_query") or "").strip() or name
         generated_urls = build_moshimo_search_urls(search_query)
 
-        # スプシに各URL列の値があればそれを優先、無ければ自動生成
         amazon_url = (row.get("amazon_url") or "").strip() or generated_urls["amazon_url"]
         rakuten_url = (row.get("rakuten_url") or "").strip() or generated_urls["rakuten_url"]
         yahoo_url = (row.get("yahoo_url") or "").strip() or generated_urls["yahoo_url"]
-        aff_url = manual_url or amazon_url or prev.get("aff_url", "")
+        aff_url = amazon_url or prev.get("aff_url", "")
 
         shop_name = prev.get("shop_name", "")
         free_shipping = bool(prev.get("free_shipping", False))
@@ -153,19 +167,20 @@ def main() -> int:
                 "name": name,
                 "brand": brand,
                 "jan_code": jan_code,
+                "status": status,
                 "units": units,
                 "weight_g": weight_g,
                 "kcal": kcal,
                 "carb_g": carb_g,
                 "caffeine_mg": caffeine_mg,
                 "magnesium_mg": magnesium_mg,
+                "amino_g": amino_g,
                 "texture": texture,
-                "use_case": use_case,
-                "drinkability": drinkability,
-                "stomach_score": stomach_score,
+                "drinkability_rating": drinkability_rating,
                 "taste_note": taste_note,
                 "review_url": review_url,
                 "price": price,
+                "price_no_tax": price_no_tax,
                 "amazon_url": amazon_url,
                 "rakuten_url": rakuten_url,
                 "yahoo_url": yahoo_url,
