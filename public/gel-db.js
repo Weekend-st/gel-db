@@ -48,6 +48,20 @@
     return n > 0 ? n + "mg" : "ノンカフェイン";
   }
 
+  function formatShortName(item) {
+    var name = String(item.name || "");
+    var brand = String(item.brand || "").trim();
+    if (brand && name.indexOf(brand) === 0) {
+      name = name.slice(brand.length).trim();
+    }
+    name = name
+      .replace(/^アミノバイタル\s*/, "")
+      .replace(/\s*\d+g[×x＊]\d+(個|袋|本|食).*$/i, "")
+      .replace(/\s*\d+g$/i, "")
+      .trim();
+    return name || String(item.name || "");
+  }
+
   function getMetric(item, key) {
     var m = item.metrics || {};
     if (key === "price_per_100kcal") {
@@ -128,12 +142,12 @@
     elPlans.innerHTML =
       '<div class="g-plan">' +
         '<div class="g-plan-title">コスパ重視セット（練習＋本番）</div>' +
-        '<div>練習枠 ' + practiceCount + '本: <strong>' + esc(practiceGel.name) + '</strong></div>' +
-        '<div>本番枠 ' + raceCount + '本: <strong>' + esc(raceGel.name) + '</strong></div>' +
+        '<div>練習枠 ' + practiceCount + '本: <strong>' + esc(formatShortName(practiceGel)) + '</strong></div>' +
+        '<div>本番枠 ' + raceCount + '本: <strong>' + esc(formatShortName(raceGel)) + '</strong></div>' +
       '</div>' +
       '<div class="g-plan">' +
         '<div class="g-plan-title">糖質単価ミニマルセット</div>' +
-        '<div>主軸 ' + count + '本: <strong>' + esc(raceGel.name) + '</strong></div>' +
+        '<div>主軸 ' + count + '本: <strong>' + esc(formatShortName(raceGel)) + '</strong></div>' +
       '</div>';
   }
 
@@ -217,10 +231,12 @@
       var pCarbText = Number.isFinite(pCarb) ? "¥" + pCarb.toFixed(1) : "-";
       var linksHtml = buildLinksHtml(item);
       var carbText = (item.carb_g || item.carb_g === 0) ? item.carb_g + "g" : "-";
+      var units = Number(item.units) || 1;
+      var subMeta = [item.brand || "", units > 1 ? "×" + units : ""].filter(Boolean).join(" / ");
 
       return (
         "<tr>" +
-          "<td><strong>" + esc(item.name) + "</strong><div class=\"g-note\">" + esc(item.brand || "") + "</div></td>" +
+          "<td><strong>" + esc(formatShortName(item)) + "</strong><div class=\"g-note\">" + esc(subMeta) + "</div></td>" +
           "<td><span class=\"g-badge\">" + esc(item.texture || "-") + "</span></td>" +
           "<td>" + esc(formatCaffeine(item.caffeine_mg)) + "</td>" +
           "<td>" + esc(carbText) + "</td>" +
