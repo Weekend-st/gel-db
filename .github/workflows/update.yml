@@ -5,6 +5,10 @@ on:
     - cron: "0 18 * * *" # JST 03:00 (UTC 18:00)
   workflow_dispatch: # 手動実行ボタン用
 
+concurrency:
+  group: gels-json-update
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
@@ -23,7 +27,6 @@ jobs:
       - name: Run update_gels.py
         env:
           SHEET_CSV_URL: ${{ secrets.SHEET_CSV_URL }}
-    
         run: python scripts/update_gels.py
 
       - name: Commit and push if gels.json changed
@@ -33,7 +36,8 @@ jobs:
           git add public/gels.json
           if git diff --staged --quiet; then
             echo "No changes to public/gels.json"
-          else
-            git commit -m "chore: update gels.json"
-            git push
+            exit 0
           fi
+          git commit -m "chore: update gels.json"
+          git pull --rebase origin main
+          git push origin main
